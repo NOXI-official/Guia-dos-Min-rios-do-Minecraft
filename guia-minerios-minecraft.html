@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lista</title>
+    <style>
+  /*Importação de fontes*/
+      @import url('https://fonts.googleapis.com/css2?family=Geist+Pixel&family=Playfair+Display:ital,wght@0,400..900;1,400..900&family=Rubik:ital,wght@0,300..900;1,300..900&display=swap');
+  /*Resete na tela*/
+      * {
+        margin: 0;
+        box-sizing: border-box;
+        font-family: "Rubik", sans-serif;
+      }
+  /*Configurações do cabeçalho*/
+      header {
+        padding: 2em 1em;
+        display: flex;
+        text-align: center;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        background: #eee
+      }
+      h1 {
+        font-family: 'Geist Pixel', sans-serif;
+        font-size: 2em;
+        margin-bottom: 0.2em;
+      }
+      header p {
+        color: #555;
+        font-size: 1em;
+      }
+      img {
+        width: 100%;
+        max-width: 500px;
+        height: auto;
+        border-radius: 1em;
+        margin-top: 1.5em;
+      }
+  /*Configurações do conteúdo principal*/
+      main {
+        margin: 2em auto;
+        max-width: 800px;
+        padding: 0 1.5em; 
+      }
+      ul {
+        list-style: none;
+        padding-left: 0;
+      }
+      li {
+        font-size: 0.95em;
+        position: relative;
+        padding-left: 2em;
+        padding-right: 1em;
+        margin-bottom: 1.8em;
+        line-height: 1.6;
+      }
+      ul li:before {
+        content: "";
+        position: absolute;
+        left: 0.25em;
+        width: 1.3em;
+        height: 1.3em;
+        background-size: contain;
+        background-repeat: no-repeat;
+        background-position: center;
+      }
+  /*Imagens dos tópicos*/
+      .carvao:before {
+        background-image: url('https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRqHIqoKKGSprs0fhH2sLtfOL9h-5StMpax-iWo1kqqdQ&s');
+      }
+      .cobre:before {
+        background-image: url('https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTmvaOfTZeYOHX6iCVbbcOPV0yteJYlac0AlQ&s');
+      }
+      .ferro:before {
+        background-image: url('https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSp9XriiNg53QvUayZUeI7pTpz9ZX_G6VEtA8bshHSckA&s');
+      }
+      .ouro:before {
+        background-image: url('https://minecraft.wiki/images/Gold_Ingot_JE4_BE2.png?80cd6');
+      }
+      .lapis-lazuli:before {
+        background-image: url('https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRrmN_QINE6vs0SN4WIYfYGNTm1NTSPTVsgHHGKEtem2A&s');
+      }
+      .redstone:before {
+        background-image: url('https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTouBeEaIabFMTrMfmOEHsDbzn66xkB7XGguw&s');
+      }
+      .quartzo:before {
+        background-image: url('https://static.wikia.nocookie.net/minecraft_gamepedia/images/6/64/Nether_Quartz_JE2_BE2.png/revision/latest?cb=20191230024333');
+      }
+      .diamante:before {
+        background-image: url('https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTanb3VqVL_cipTSPzKQux6d6I8PynzZYr-JQ&s');
+      }
+      .esmeralda:before {
+
+        background-image: url('https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTdRtOz_9k4BQmcgsTgJnFsydEOy1G4JpjZYA&s');
+      }
+      .ametista:before {
+        background-image: url('https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRaL_fUtiS-O4xAb50OrOC8VfyPnEmKSsMSPA&s');
+      }
+      .netherite:before {
+        background-image: url('https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSCFp40qWgu5tJWRaDYQiaUeZqbryULUVh5tA&s');
+      }
+  /*Configurações da lista e sub-lista*/
+      .list {
+        margin-bottom: 0.5em;
+        font-size: 1.05em;
+      }
+      .sub-list {
+        display: flex;
+        flex-direction: column;
+        gap: 0.4em;
+        padding-left: 0.5em;
+        border-left: 2px solid #ddd;
+      }
+      .sub-list-content {
+        font-weight: 400;
+        color: #333;
+      }
+      .sub-list-title {
+        text-decoration: underline solid #ef2020;
+        font-weight: 600;
+      }
+  /*Rodapé*/
+      footer {
+        background: #eee;
+        padding: 1.2em;
+        text-align: center;
+        font-weight: 600;
+        margin-top: 3em;
+      }
+    </style>
+  </head>
+    <body>
+      <header>
+      <h1>Lista de Minérios do Minecraft</h1>
+      <p>Como Encontrar e Utilizar os Recursos</p>
+      <img src="1784321509786.png" loading="lazy" alt="Imagem não disponivel">
+      </header>
+      <main>
+      <ul>
+        <li class="carvao">
+          <div class="list"><strong>Carvão(Coal)</strong>: O minério mais comum e o primeiro que você geralmente encontra.
+          </div>
+          <div class="sub-list">
+            <div class="sub-list-content">
+              <span class="sub-list-title">Onde encontrar</span>: Geralmente gera em qualquer altitude, mas é mais abundante entre as camadas Y = 95 e Y = 136 (especialmente em montanhas). Ele para de gerar abaixo da camada Y = 0.
+            </div>
+            <div class="sub-list-content">
+              <span class="sub-list-title">Utilidade</span>: Essencial para fazer tochas, fogueiras e como combustível em fornalhas para assar comida e derreter outros minérios.
+            </div>
+            <div class="sub-list-content">
+              <span class="sub-list-title">Curiosidade</span>: É o único minério básico que também pode ser obtido matando um monstro (o Wither Skeleton deixa cair carvão).
+            </div>
+          </div>
+        </li>
+        <li class="cobre">
+          <div class="list"><strong>Cobre(Copper)</strong>: Introduzido na atualização 1.17, é um minério muito abundante encontrado em grandes veios.
+          </div>
+          <div class="sub-list">
+            <div class="sub-list-content">
+              <span class="sub-list-title">Onde encontrar</span>: Pode ser encontrado entre as camadas Y = -16 e Y = 112, sendo mais comum ao redor da camada Y = 48.
+            </div>
+            <div class="sub-list-content">
+              <span class="sub-list-title">Utilidade</span>: Usado para criar blocos decorativos, para-raios e a luneta.
+            </div>
+            <div class="sub-list-content">
+              <span class="sub-list-title">Curiosidade</span>: Os blocos de cobre sofrem oxidação com o tempo, mudando de cor do laranja original para o verde, a menos que você passe favo de mel (cera) neles.
+            </div>
+          </div>
+        </li>
+        <li class="ferro">
+          <div class="list"><strong>Ferro(Iron)</strong>: Um dos minérios mais importantes do jogo, marcando a transição do início para o meio do jogo.
+          </div>
+          <div class="sub-list">
+            <div class="sub-list-content">
+              <span class="sub-list-title">Onde encontrar</span>: Gera-se em várias altitudes. Nas montanhas, é comum acima de Y = 80. Nas cavernas subterrâneas, sua maior concentração fica em torno da camada Y = 16.
+            </div>
+            <div class="sub-list-content">
+              <span class="sub-list-title">Utilidade</span>: Crucial para fazer ferramentas, armas e armaduras de nível médio, além de baldes, picaretas (necessárias para minerar diamante), trilhos, bigornas e funis.
+            </div>
+            <div class="sub-list-content">
+              <span class="sub-list-title">Curiosidade</span>: Se você encontrar um "veio de ferro" gigante nas camadas profundas, ele estará misturado com blocos de tufa e pode render milhares de barras de ferro.
+            </div>
+          </div>
+        </li>
+        <li class="lapis-lazuli">
+          <div class="list"><strong>Lápis-Lazúli(Lapis Lazuli)</strong>: Um minério azul escuro que quebra em vários fragmentos de uma vez.
+          </div>
+          <div class="sub-list">
+            <div class="sub-list-content">
+              <span class="sub-list-title">Onde encontrar</span>: Encontrado entre as camadas Y = -64 e Y = 64, mas sua maior concentração está exatamente na camada Y = 0.
+            </div>
+            <div class="sub-list-content">
+              <span class="sub-list-title">Utilidade</span>: É o combustível obrigatório para a Mesa de Encantamentos. Também serve como corante azul para tingir lãs, vidros, armaduras de couro e terracota.
+            </div>
+            <div class="sub-list-content">
+              <span class="sub-list-title">Curiosidade</span>: Diferente de outros minérios, a textura do bloco de lápis-lazúli tem um formato único que facilita sua identificação no escuro.
+            </div>
+          </div>
+        </li>
+        <li class="redstone">
+          <div class="list"><strong>Redstone</strong>: O "fio elétrico" do Minecraft, essencial para automações.
+          </div>
+          <div class="sub-list">
+            <div class="sub-list-content">
+              <span class="sub-list-title">Onde encontrar</span>: Só aparece nas profundezas do mundo, entre as camadas Y = -64 e Y = 15, tornando-se muito mais comum conforme você desce, especialmente perto de Y = -58.
+            </div>
+            <div class="sub-list-content">
+              <span class="sub-list-title">Utilidade</span>: Usado para criar circuitos de automação, poções de longa duração, pistões, repetidores, observadores e fazendas automáticas.
+            </div>
+            <div class="sub-list-content">
+              <span class="sub-list-title">Curiosidade</span>: Quando você pisa ou bate em um bloco de minério de redstone não minerado, ele brilha levemente e emite partículas vermelhas.
+            </div>
+          </div>
+        </li>
+        <li class="ouro">
+          <div class="list"><strong>Ouro(Gold)</strong>: Um minério brilhante, porém muito frágil na fabricação de ferramentas.
+          </div>
+          <div class="sub-list">
+            <div class="sub-list-content">
+              <span class="sub-list-title">Onde encontrar</span>: No mundo normal (Overworld), gera entre Y = -64 e Y = 32, concentrando-se na camada Y = -16. No bioma de Badlands (Planalto), ele gera em quantidades massivas em altitudes elevadas (até Y = 256). Também é gerado no Nether.
+            </div>
+            <div class="sub-list-content">
+              <span class="sub-list-title">Utilidade</span>: Usado para fazer maçãs douradas, cenouras douradas (a melhor comida do jogo), ferramentas de alta velocidade (mas pouca durabilidade), relógios, trilhos elétricos e para trocar com os Piglins no Nether.
+            </div>
+            <div class="sub-list-content">
+              <span class="sub-list-title">Curiosidade</span>: Armaduras de ouro evitam que os Piglins ataquem você no Nether.
+            </div>
+          </div>
+        </li>
+        <li class="diamante">
+          <div class="list"><strong>Diamante(Diamond)</strong>: O minério mais famoso e cobiçado por muito tempo.
+          </div>
+          <div class="sub-list">
+            <div class="sub-list-content">
+              <span class="sub-list-title">Onde encontrar</span>: Começa a aparecer abaixo de Y = 16, mas quanto mais fundo você for, mais comum ele se torna. O melhor lugar para minerar diamantes é na camada Y = -58 (logo acima da rocha matriz/bedrock).
+            </div>
+            <div class="sub-list-content">
+              <span class="sub-list-title">Utilidade</span>: Cria ferramentas, armas e armaduras de altíssima durabilidade e dano, além de ser obrigatório para fazer a Mesa de Encantamentos e a Jukebox.
+            </div>
+            <div class="sub-list-content">
+              <span class="sub-list-title">Curiosidade</span>: Para evitar que o diamante seja destruído pela lava (que é muito comum na camada Y = -58), muitos jogadores mineram com um balde de água sempre em mãos.
+            </div>
+          </div>
+        </li>
+        <li class="esmeralda">
+          <div class="list"><strong>Esmeralda(emerald)</strong>: O minério mais raro de ser encontrado naturalmente em forma de bloco.
+          </div>
+          <div class="sub-list">
+            <div class="sub-list-content">
+              <span class="sub-list-title">Onde encontrar</span>: Só gera em biomas de montanha (Peaks e Slopes). Pode ser encontrada entre Y = -16 e Y = 320, sendo extremamente comum no topo de montanhas altas, por volta de Y = 256.
+            </div>
+            <div class="sub-list-content">
+              <span class="sub-list-title">Utilidade</span>: É a moeda de troca oficial do jogo para negociar com os Aldeões (Villagers) e com o Vendedor Ambulante.
+            </div>
+            <div class="sub-list-content">
+              <span class="sub-list-title">Curiosidade</span>: É muito mais fácil conseguir esmeraldas vendendo gravetos e plantações para os aldeões do que minerando-as nas montanhas.
+            </div>
+          </div>
+        </li>
+        <li class="quartzo">
+          <div class="list"><strong>Quartzo(Quartz)</strong>: O primeiro minério exclusivo da dimensão do Nether.
+          </div>
+          <div class="sub-list">
+            <div class="sub-list-content">
+              <span class="sub-list-title">Onde encontrar</span>: Encontrado em abundância por todo o Nether, gerando em qualquer altitude entre Y = 10 e Y = 117.
+            </div>
+            <div class="sub-list-content">
+              <span class="sub-list-title">Utilidade</span>: Dá muita experiência (XP) ao ser minerado. Usado para fazer blocos decorativos de quartzo branco, comparadores de redstone e sensores de luz solar.
+            </div>
+            <div class="sub-list-content">
+              <span class="sub-list-title">Curiosidade</span>: O quartzo foi o primeiro minério adicionado a uma dimensão que não fosse o Overworld.
+            </div>
+          </div>
+        </li>
+        <li class="ametista">
+          <div class="list"><strong>Ametista(Amethyst)</strong>: Diferente dos outros, não gera como um minério isolado, mas sim dentro de estruturas esféricas chamadas Geodos de Ametista.
+          </div>
+          <div class="sub-list">
+            <div class="sub-list-content">
+              <span class="sub-list-title">Onde encontrar</span>: Os geodos geram no Overworld entre as camadas Y = -64 e Y = 30. Você pode encontrá-los expostos em cavernas ou enterrados.
+            </div>
+            <div class="sub-list-content">
+              <span class="sub-list-title">Utilidade</span>: Seus fragmentos servem para criar a luneta, blocos de vidro colorido (que bloqueiam a luz) e blocos musicais decorativos.
+            </div>
+            <div class="sub-list-content">
+              <span class="sub-list-title">Curiosidade</span>: Os blocos de ametista fazem sons terapêuticos semelhantes aos de cristais ou sinos de vento quando você caminha sobre eles ou quebra seus brotos.
+            </div>
+          </div>
+        </li>
+        <li class="netherite">
+          <div class="list"><strong>Netherite</strong>: O material mais raro, resistente e valioso do jogo, superando o diamante.
+          </div>
+          <div class="sub-list">
+            <div class="sub-list-content">
+              <span class="sub-list-title">Onde encontrar</span>: Exclusivo do Nether. Geralmente gera escondido dentro das paredes e sob os lagos de lava entre as camadas Y = 8 e Y = 119, mas a camada ideal com maior concentração é a Y = 15.
+            </div>
+            <div class="sub-list-content">
+              <span class="sub-list-title">Utilidade</span>: Usado para dar upgrade nas ferramentas e armaduras de diamante usando a Mesa de Ferreiria (Smithing Table).
+            </div>
+            <div class="sub-list-content">
+              <span class="sub-list-title">Curiosidade</span>: Itens e armaduras feitos de Netherite não queimam na lava. Se você morrer em um lago de lava, seus itens de netherite vão boiar na superfície em vez de serem destruídos.
+            </div>
+          </div>
+        </li>
+      </ul>
+      </main>
+      <footer>
+        <p>Essas descrições foram feitas por uma IA</p>
+      </footer>
+    </body>
+</html>
